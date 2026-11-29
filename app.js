@@ -38,9 +38,12 @@ function addTask() {
   let text = taskInput.value;
 
   if (text == "") {
+    taskInput.blur(); // Hide mobile keyboard
     showNotification("failed", "Please input tasks.");
     return;
   }
+
+  taskInput.blur(); // Hide mobile keyboard
 
   // obejct to return name and timestamp
   const task = {
