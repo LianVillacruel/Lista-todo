@@ -185,16 +185,26 @@ h1 span {
 }
 
 .clear-btn {
-  border: none;
-  background: transparent;
-  color: #999a92;
+  padding: 9px 14px;
+  border: 1px solid #e5e5e0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #77776f;
   font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
-  transition: color 0.2s;
+  transition: all 0.2s ease;
 }
 
 .clear-btn:hover {
-  color: #b34d42;
+  background: #fff3f2;
+  border-color: #e8c5c1;
+  color: #c44f46;
+}
+
+.clear-btn:active {
+  background: #fce8e6;
+  transform: scale(0.97);
 }
 
 /* Individual Task */

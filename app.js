@@ -76,10 +76,14 @@ function loadTasks() {
 
 // Function to Clear all tasks
 function clearAll() {
-  tasks = [];
-  saveTasks();
-  showNotification("success", "All task removed successfully!");
-  displayTasks();
+  if (tasks.length == 0) {
+    showNotification("error", "No saved tasks to removed.");
+  } else {
+    tasks = [];
+    saveTasks();
+    showNotification("success", "All task removed successfully!");
+    displayTasks();
+  }
 }
 
 // Function to Remove a task
