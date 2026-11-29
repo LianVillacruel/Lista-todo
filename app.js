@@ -38,7 +38,7 @@ function addTask() {
   let text = taskInput.value;
 
   if (text == "") {
-    alert("Please input tasks.");
+    showNotification("failed", "Please input tasks.");
     return;
   }
 
@@ -53,7 +53,7 @@ function addTask() {
   taskInput.value = "";
   saveTasks();
   displayTasks();
-  alert("Saved!");
+  showNotification("success", "Task added successfully!");
 }
 taskInput.addEventListener("keydown", function (event) {
   if (event.key == "Enter") {
@@ -78,6 +78,7 @@ function loadTasks() {
 function clearAll() {
   tasks = [];
   saveTasks();
+  showNotification("success", "All task removed successfully!");
   displayTasks();
 }
 
@@ -92,6 +93,32 @@ function removeTask(i) {
 function completeTask(i) {
   tasks[i].completed = !tasks[i].completed;
   displayTasks();
+}
+
+function showNotification(status, message) {
+  const notification = document.getElementById("notification");
+  const modal = document.getElementById("notificationModal");
+  const title = document.getElementById("notificationTitle");
+  const messageText = document.getElementById("notificationMessage");
+  const indicator = document.getElementById("notificationIndicator");
+
+  notification.classList.add("show");
+
+  messageText.textContent = message;
+
+  if (status === "success") {
+    title.textContent = "Success";
+    indicator.textContent = "✓";
+    modal.classList.remove("error");
+  } else {
+    title.textContent = "Something went wrong";
+    indicator.textContent = "!";
+    modal.classList.add("error");
+  }
+}
+
+function closeNotification() {
+  document.getElementById("notification").classList.remove("show");
 }
 
 // Load and display tasks when page loads

@@ -297,6 +297,121 @@ h1 span {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* Notification Overlay */
+.notification-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(20, 22, 20, 0.35);
+}
+
+/* Show Modal */
+.notification-overlay.show {
+  display: flex;
+}
+
+/* Modal */
+.notification-modal {
+  width: 100%;
+  max-width: 340px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  animation: modalAppear 0.2s ease;
+}
+
+/* Indicator */
+.notification-indicator {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Content */
+.notification-content h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.notification-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Close Button */
+.notification-close {
+  width: 100%;
+  margin-top: 24px;
+  padding: 11px;
+
+  border: none;
+  border-radius: 4px;
+  background: var(--accent);
+  color: white;
+
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.notification-close:hover {
+  background: #435e47;
+}
+
+/* Error State */
+.notification-modal.error .notification-indicator {
+  background: #fcebea;
+  color: #b34d42;
+}
+
+.notification-modal.error .notification-close {
+  background: #b34d42;
+}
+
+.notification-modal.error .notification-close:hover {
+  background: #963c33;
+}
+
+/* Animation */
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Page Footer */
 
 footer {
