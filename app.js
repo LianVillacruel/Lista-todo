@@ -20,7 +20,7 @@ function displayTasks() {
       "<button class='completeTask-btn' onclick='completeTask(" +
       i +
       ")'>" +
-      (tasks[i].completed ? "Undo" : "Done") +
+      (tasks[i].completed ? "Undo" : "Mark as Done") +
       "</button>" +
       "<button class='removeTask-btn' onclick='removeTask(" +
       i +
