@@ -27,9 +27,10 @@ function displayTasks() {
       ")'>&times;</button>" +
       "</div>" +
       "</li>";
+
+    displayCount(tasks[i].completed);
   }
 
-  displayCount(tasks.length);
   document.getElementById("list").innerHTML = htmlList;
 }
 
@@ -132,16 +133,16 @@ function closeNotification() {
 }
 
 // Display total count of list
-
-function displayCount(length) {
+function displayCount(completed) {
   const countOutput = document.getElementById("list_count");
 
-  if (length == 0) {
-    countOutput.innerHTML = "Walang nakatalang gawain.";
-  } else {
-    countOutput.innerHTML =
-      "Mayroon kang " + length + " gawain na dapat tapusin.";
+  let count = 0;
+
+  if (!completed) {
+    count++;
   }
+
+  
 }
 
 // Load and display tasks when page loads
