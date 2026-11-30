@@ -42,7 +42,7 @@ function addTask() {
 
   if (text == "") {
     taskInput.blur(); // Hide mobile keyboard
-    showNotification("failed", "Please input tasks.");
+    showNotification("failed", "Pakilagay ang iyong gawain.");
     return;
   }
 
@@ -59,7 +59,7 @@ function addTask() {
   taskInput.value = "";
   saveTasks();
   displayTasks();
-  showNotification("success", "Task added successfully!");
+  showNotification("success", "Naitala na ang iyong gawain!.");
 }
 
 taskInput.addEventListener("keydown", function (event) {
@@ -84,11 +84,11 @@ function loadTasks() {
 // Function to Clear all tasks
 function clearAll() {
   if (tasks.length == 0) {
-    showNotification("error", "No saved tasks to removed.");
+    showNotification("error", "Wala pang nakatalang gawain.");
   } else {
     tasks = [];
     saveTasks();
-    showNotification("success", "All task removed successfully!");
+    showNotification("success", "Nabura na ang lahat ng gawain!");
     displayTasks();
   }
 }
@@ -142,7 +142,7 @@ function displayCountMessage(tasks) {
   for (let i = 0; i < tasks.length; i++) {
     if (!tasks[i].completed) {
       count++;
-    } 
+    }
   }
 
   if (count == 0) {

@@ -12,21 +12,25 @@
       <header class="header">
         <div>
           <h1>Talaan<span>.</span></h1>
-          <p class="subtitle">
-            Simple, memorable, and fits a straightforward Todo app.
-          </p>
+          <p class="subtitle">Simple, madaling tandaan, at madaling gamitin.</p>
         </div>
       </header>
 
       <section class="task-section">
         <div class="section-heading">
-          <h2>Things to do</h2>
-          <span id="task-count">YOUR LIST</span>
+          <h2>Mga Gawain</h2>
+          <span id="task-count">IYONG TALAAN</span>
         </div>
 
         <div class="task-input">
-          <input type="text" id="task" placeholder="What needs to get done?" />
-          <button onclick="addTask()">Add task <span>+</span></button>
+          <input
+            type="text"
+            id="task"
+            placeholder="Anong gawain ang itatala?"
+          />
+          <button onclick="addTask()">
+            Magdagdag ng Gawain <span>+</span>
+          </button>
         </div>
 
         <h3 id="list_count"></h3>
@@ -35,14 +39,14 @@
 
         <div class="list-footer">
           <button class="clear-btn" onclick="clearAll()">
-            Clear all tasks
+            Burahin ang Lahat
           </button>
         </div>
       </section>
 
       <footer>
-        <span>PERSONAL TASK MANAGER</span>
-        <span>MADE TO KEEP THINGS SIMPLE.</span>
+        <span>TAGAPANGASIWA NG MGA PERSONAL NA GAWAIN</span>
+        <span>Ginawa upang gawing mas simple ang bawat araw.</span>
       </footer>
     </main>
 
