@@ -175,7 +175,7 @@ h1 span {
 
 .list-footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: right;
   align-items: center;
   padding-top: 20px;
 }
@@ -407,6 +407,29 @@ h1 span {
 
 .notification-modal.error .notification-close:hover {
   background: #963c33;
+}
+
+#list_count {
+  margin: 0 0 14px;
+  color: #77776f;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#list_count span {
+  color: #58745c;
+  font-weight: 700;
+}
+#list_count {
+  margin: 0 0 14px;
+  color: #77776f;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#list_count span {
+  color: #58745c;
+  font-weight: 700;
 }
 
 /* Animation */

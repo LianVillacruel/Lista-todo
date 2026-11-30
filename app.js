@@ -28,6 +28,8 @@ function displayTasks() {
       "</div>" +
       "</li>";
   }
+
+  displayCount(tasks.length);
   document.getElementById("list").innerHTML = htmlList;
 }
 
@@ -45,7 +47,7 @@ function addTask() {
 
   taskInput.blur(); // Hide mobile keyboard
 
-  // obejct to return name and timestamp
+  // obejct to store name and timestamp in the array
   const task = {
     name: text,
     createdAt: new Date().toLocaleString("en-PH"),
@@ -58,6 +60,7 @@ function addTask() {
   displayTasks();
   showNotification("success", "Task added successfully!");
 }
+
 taskInput.addEventListener("keydown", function (event) {
   if (event.key == "Enter") {
     addTask();
@@ -126,6 +129,19 @@ function showNotification(status, message) {
 
 function closeNotification() {
   document.getElementById("notification").classList.remove("show");
+}
+
+// Display total count of list
+
+function displayCount(length) {
+  const countOutput = document.getElementById("list_count");
+
+  if (length == 0) {
+    countOutput.innerHTML = "Walang nakatalang gawain.";
+  } else {
+    countOutput.innerHTML =
+      "Mayroon kang " + length + " gawain na dapat tapusin.";
+  }
 }
 
 // Load and display tasks when page loads
