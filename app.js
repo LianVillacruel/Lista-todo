@@ -106,30 +106,38 @@ function completeTask(i) {
   displayTasks();
 }
 
+// Modal notification
+let notificationTimeout;
+
 function showNotification(status, message) {
   const notification = document.getElementById("notification");
-  const modal = document.getElementById("notificationModal");
   const title = document.getElementById("notificationTitle");
   const messageText = document.getElementById("notificationMessage");
   const indicator = document.getElementById("notificationIndicator");
 
-  notification.classList.add("show");
+  // Clear previous timeout
+  clearTimeout(notificationTimeout);
 
+  // Update message
   messageText.textContent = message;
 
   if (status === "success") {
-    title.textContent = "Success";
+    title.textContent = "Tagumpay!";
     indicator.textContent = "✓";
-    modal.classList.remove("error");
+    notification.classList.remove("error");
   } else {
-    title.textContent = "Something went wrong";
+    title.textContent = "May problema!";
     indicator.textContent = "!";
-    modal.classList.add("error");
+    notification.classList.add("error");
   }
-}
 
-function closeNotification() {
-  document.getElementById("notification").classList.remove("show");
+  // Show notification
+  notification.classList.add("show");
+
+  // Automatically hide after 3 seconds
+  notificationTimeout = setTimeout(() => {
+    notification.classList.remove("show");
+  }, 3000);
 }
 
 // Display total count of list
