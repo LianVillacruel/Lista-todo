@@ -27,9 +27,9 @@ function displayTasks() {
       ")'>&times;</button>" +
       "</div>" +
       "</li>";
-
-    displayCount(tasks[i].completed);
   }
+
+  displayCountMessage(tasks);
 
   document.getElementById("list").innerHTML = htmlList;
 }
@@ -133,16 +133,23 @@ function closeNotification() {
 }
 
 // Display total count of list
-function displayCount(completed) {
+
+function displayCountMessage(tasks) {
   const countOutput = document.getElementById("list_count");
 
   let count = 0;
 
-  if (!completed) {
-    count++;
+  for (let i = 0; i < tasks.length; i++) {
+    if (!tasks[i].completed) {
+      count++;
+    } 
   }
 
-  
+  if (count == 0) {
+    countOutput.innerHTML = "Walang nakatalang gawain.";
+  } else {
+    countOutput.innerHTML = "Mayroon kang " + count + " gawain.";
+  }
 }
 
 // Load and display tasks when page loads
