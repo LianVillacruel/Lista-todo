@@ -151,18 +151,16 @@ function showNotification(status, message) {
 function displayCountMessage(tasks) {
   const countOutput = document.getElementById("list_count");
 
-  let count = 0;
+  const totalTasks = tasks.length;
+  const completedTasks = tasks.filter((task) => task.completed).length;
+  const pendingTasks = totalTasks - completedTasks;
 
-  for (let i = 0; i < tasks.length; i++) {
-    if (!tasks[i].completed) {
-      count++;
-    }
-  }
+  const message = `Kabuuang gawain: ${totalTasks}  <br>  Hindi pa tapos: ${pendingTasks} <br> Natapos na: ${completedTasks}`;
 
-  if (count == 0) {
+  if (tasks.length == 0) {
     countOutput.innerHTML = "Walang nakatalang gawain.";
   } else {
-    countOutput.innerHTML = "Mayroon kang " + count + " gawain.";
+    countOutput.innerHTML = message;
   }
 }
 
