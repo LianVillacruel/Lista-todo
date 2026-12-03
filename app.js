@@ -155,7 +155,7 @@ function displayCountMessage(tasks) {
   const completedTasks = tasks.filter((task) => task.completed).length;
   const pendingTasks = totalTasks - completedTasks;
 
-  const message = `Kabuuang gawain: ${totalTasks}  <br>  Hindi pa tapos: ${pendingTasks} <br> Natapos na: ${completedTasks}`;
+  const message = `Kabuuang gawain: ${totalTasks}  <br><br>  Hindi pa tapos: ${pendingTasks} <br> Natapos na: ${completedTasks}`;
 
   if (tasks.length == 0) {
     countOutput.innerHTML = "Walang nakatalang gawain.";
