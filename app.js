@@ -60,6 +60,8 @@ function addTask() {
   saveTasks();
   displayTasks();
   showNotification("success", "Naitala na ang iyong gawain!.");
+
+  updateClearButton();
 }
 
 taskInput.addEventListener("keydown", function (event) {
@@ -91,6 +93,8 @@ function clearAll() {
     showNotification("success", "Nabura na ang lahat ng gawain!");
     displayTasks();
   }
+
+  updateClearButton();
 }
 
 // Function to Remove a task
@@ -98,6 +102,7 @@ function removeTask(i) {
   tasks.splice(i, 1);
   saveTasks();
   displayTasks();
+  updateClearButton();
 }
 
 // mark as done
@@ -161,6 +166,17 @@ function displayCountMessage(tasks) {
   }
 }
 
+// Hide Clear all button when no task on the list
+function updateClearButton() {
+  const clearAll_btn = document.getElementById("clearAll_btn");
+  if (tasks.length === 0) {
+    clearAll_btn.style.display = "none";
+  } else {
+    clearAll_btn.style.display = "block";
+  }
+}
+
 // Load and display tasks when page loads
 loadTasks();
 displayTasks();
+updateClearButton();
