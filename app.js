@@ -146,6 +146,28 @@ function removeTask(i) {
     "Matagumpay na naalis ang gawain sa iyong listahan.",
   );
 }
+// Deleting all tasks using modal for confirmation
+const deleteModal = document.getElementById("deleteModal");
+const cancelDelete = document.getElementById("cancelDelete");
+const confirmDelete = document.getElementById("confirmDelete");
+
+const clearBtn = document.getElementById("clearAll_btn");
+
+// Open modal
+clearBtn.addEventListener("click", () => {
+  deleteModal.style.display = "flex";
+});
+
+// Close modal
+cancelDelete.addEventListener("click", () => {
+  deleteModal.style.display = "none";
+});
+
+// Confirm deletion
+confirmDelete.addEventListener("click", () => {
+  clearAll();
+  deleteModal.style.display = "none";
+});
 
 // mark as done
 function completeTask(i) {

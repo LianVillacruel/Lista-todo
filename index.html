@@ -36,15 +36,13 @@
         <ul id="list"></ul>
 
         <div class="list-footer">
-          <button class="clear-btn" id="clearAll_btn" onclick="clearAll()">
-            Burahin ang Lahat
-          </button>
+          <button class="clear-btn" id="clearAll_btn">Burahin ang Lahat</button>
         </div>
       </section>
 
       <footer>
         <span>TAGAPANGASIWA NG MGA PERSONAL NA GAWAIN</span>
-        <span>Ginawa upang gawing mas simple ang bawat araw.</span>
+        <span>Ginawa ni Lian Villacruel - ICT Student.</span>
       </footer>
     </main>
 
@@ -54,6 +52,21 @@
       <div class="notification-content">
         <h3 id="notificationTitle">Success</h3>
         <p id="notificationMessage">Naitala na ang iyong gawain!</p>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal">
+        <h3>Clear all tasks?</h3>
+        <p>
+          Are you sure you want to delete all your tasks? This action cannot be
+          undone.
+        </p>
+
+        <div class="modal-actions">
+          <button id="cancelDelete">Cancel</button>
+          <button id="confirmDelete">Delete all</button>
+        </div>
       </div>
     </div>
 
