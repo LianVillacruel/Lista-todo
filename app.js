@@ -103,6 +103,11 @@ function removeTask(i) {
   saveTasks();
   displayTasks();
   updateClearButton();
+
+  showNotification(
+    "success",
+    "Matagumpay na naalis ang gawain sa iyong listahan.",
+  );
 }
 
 // mark as done
@@ -110,6 +115,11 @@ function completeTask(i) {
   tasks[i].completed = !tasks[i].completed;
   saveTasks(); // update localStorage
   displayTasks();
+
+  // notify only if the task is finished
+  if (tasks[i].completed) {
+    showNotification("success", "Mahusay! Natapos mo na ang gawain!");
+  }
 }
 
 // Modal notification
