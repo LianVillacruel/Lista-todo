@@ -103,6 +103,7 @@ function removeTask(i) {
 // mark as done
 function completeTask(i) {
   tasks[i].completed = !tasks[i].completed;
+  saveTasks(); // update localStorage
   displayTasks();
 }
 
