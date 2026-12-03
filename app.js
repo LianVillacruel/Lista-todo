@@ -22,7 +22,9 @@ function displayTasks() {
       "</span>" +
       "</div>" +
       "<div class='task-actions'>" +
-      "<button class='editTask-btn' onclick='editTask(" +
+      "<button class='editTask-btn' " +
+      (tasks[i].completed ? "style='display:none;' disabled" : "") +
+      " onclick='editTask(" +
       i +
       ")'>Edit</button>" +
       "<button class='completeTask-btn' onclick='completeTask(" +
@@ -88,7 +90,7 @@ function addTask() {
     editingIndex = null;
 
     // back to default button state
-    mainBtn.innerHTML = "Magdagdag ng Gawain";
+    mainBtn.innerHTML = " Magdagdag ng Gawain + ";
     taskInput.value = "";
 
     saveTasks();
@@ -149,12 +151,13 @@ function removeTask(i) {
 function completeTask(i) {
   tasks[i].completed = !tasks[i].completed;
   saveTasks(); // update localStorage
-  displayTasks();
 
   // notify only if the task is finished
   if (tasks[i].completed) {
     showNotification("success", "Mahusay! Natapos mo na ang gawain!");
   }
+
+  displayTasks();
 }
 
 function editTask(i) {
@@ -166,6 +169,15 @@ function editTask(i) {
   editingIndex = i;
 
   mainBtn.innerHTML = "Save Changes";
+
+  // remove the function of the action button of the editing task
+  const taskItem = document.querySelectorAll(".task-item")[i];
+
+  taskItem.querySelectorAll("button").forEach((btn) => {
+    btn.disabled = true;
+  });
+
+  taskItem.querySelector(".task-actions").style.display = "none";
 }
 
 // Modal notification
