@@ -312,7 +312,8 @@ h1 span {
 }
 
 /* Complete Button */
-.completeTask-btn {
+.completeTask-btn,
+.editTask-btn {
   padding: 6px 11px;
   border: 1px solid var(--border);
   border-radius: 4px;

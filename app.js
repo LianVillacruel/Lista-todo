@@ -1,5 +1,10 @@
 let tasks = []; // all tasks list
 
+let currentMainBtnState = "add";
+let editingIndex = null;
+
+const mainBtn = document.getElementById("main_btn");
+
 // Function to Display tasks
 function displayTasks() {
   let htmlList = "";
@@ -17,6 +22,9 @@ function displayTasks() {
       "</span>" +
       "</div>" +
       "<div class='task-actions'>" +
+      "<button class='editTask-btn' onclick='editTask(" +
+      i +
+      ")'>Edit</button>" +
       "<button class='completeTask-btn' onclick='completeTask(" +
       i +
       ")'>" +
@@ -40,28 +48,55 @@ let taskInput = document.getElementById("task");
 function addTask() {
   let text = taskInput.value;
 
-  if (text == "") {
+  if (currentMainBtnState == "add") {
+    if (text == "") {
+      taskInput.blur(); // Hide mobile keyboard
+      showNotification("failed", "Pakilagay ang iyong gawain.");
+      return;
+    }
+
     taskInput.blur(); // Hide mobile keyboard
-    showNotification("failed", "Pakilagay ang iyong gawain.");
-    return;
+
+    // obejct to store name and timestamp in the array
+    const task = {
+      name: text,
+      createdAt: new Date().toLocaleString("en-PH"),
+      completed: false,
+    };
+
+    tasks.unshift(task);
+    taskInput.value = "";
+    saveTasks();
+    displayTasks();
+    showNotification("success", "Naitala na ang iyong gawain!.");
+
+    updateClearButton();
   }
 
-  taskInput.blur(); // Hide mobile keyboard
+  if (currentMainBtnState == "edit") {
+    let newValue = taskInput.value.trim();
 
-  // obejct to store name and timestamp in the array
-  const task = {
-    name: text,
-    createdAt: new Date().toLocaleString("en-PH"),
-    completed: false,
-  };
+    if (newValue == "") {
+      showNotification("failed", "Pakilagay ang iyong gawain.");
+      return;
+    }
 
-  tasks.unshift(task);
-  taskInput.value = "";
-  saveTasks();
-  displayTasks();
-  showNotification("success", "Naitala na ang iyong gawain!.");
+    // pass the editing index from editing function
+    tasks[editingIndex].name = newValue;
 
-  updateClearButton();
+    currentMainBtnState = "add";
+    editingIndex = null;
+
+    // back to default button state
+    mainBtn.innerHTML = "Magdagdag ng Gawain";
+    taskInput.value = "";
+
+    saveTasks();
+    displayTasks();
+
+    showNotification("success", "Matagumpay na na-update ang gawain.");
+    updateClearButton();
+  }
 }
 
 taskInput.addEventListener("keydown", function (event) {
@@ -120,6 +155,17 @@ function completeTask(i) {
   if (tasks[i].completed) {
     showNotification("success", "Mahusay! Natapos mo na ang gawain!");
   }
+}
+
+function editTask(i) {
+  // pass the old value to the input text box
+  let oldValue = tasks[i].name;
+  taskInput.value = oldValue;
+
+  currentMainBtnState = "edit";
+  editingIndex = i;
+
+  mainBtn.innerHTML = "Save Changes";
 }
 
 // Modal notification
@@ -185,6 +231,10 @@ function updateClearButton() {
 }
 
 // Load and display tasks when page loads
+
+// event listener for main action button
+mainBtn.addEventListener("click", addTask);
+
 loadTasks();
 displayTasks();
 updateClearButton();
