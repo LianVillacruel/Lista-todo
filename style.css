@@ -21,6 +21,8 @@
   --shadow: 0 12px 35px rgba(48, 39, 27, 0.06);
 }
 
+/* Reset */
+
 * {
   margin: 0;
   padding: 0;
@@ -42,9 +44,11 @@ input {
 }
 
 button {
-  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* Main Layout */
 
 .app {
   width: 100%;
@@ -220,7 +224,9 @@ button {
   color: #fffaf3;
   font-size: 12px;
   font-weight: 600;
-  transition: background 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 
 #main_btn:hover {
@@ -362,20 +368,34 @@ button {
 .task-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
 .completeTask-btn,
-.editTask-btn {
-  padding: 7px 10px;
+.editTask-btn,
+.removeTask-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--surface);
   color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+/* Complete Button */
+
+.completeTask-btn {
+  padding: 0 11px;
   font-size: 11px;
   font-weight: 500;
-  transition: all 0.2s;
 }
 
 .completeTask-btn:hover {
@@ -384,30 +404,44 @@ button {
   color: var(--success);
 }
 
+/* Edit Button */
+
+.editTask-btn {
+  width: 34px;
+  padding: 0;
+}
+
+.editTask-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .editTask-btn:hover {
   border-color: var(--accent);
   background: var(--accent-light);
   color: var(--accent);
 }
 
+/* Remove Button */
+
 .removeTask-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 29px;
-  height: 29px;
-  border: none;
-  border-radius: 4px;
-  background: transparent;
-  color: #9b9387;
+  width: 34px;
+  padding: 0;
   font-size: 19px;
-  transition: all 0.2s;
 }
 
 .removeTask-btn:hover {
+  border-color: var(--danger);
   background: var(--danger-light);
   color: var(--danger);
 }
+
+/* Completed Task */
 
 .task-item.completed .task-name {
   color: var(--muted);
@@ -602,12 +636,13 @@ button {
 /* Focus States */
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Responsive */
+/* Responsive - Tablet and Mobile */
 
 @media (max-width: 600px) {
   body {
@@ -673,13 +708,20 @@ a:focus-visible {
   }
 
   .task-actions {
-    gap: 4px;
+    gap: 5px;
   }
 
-  .completeTask-btn,
-  .editTask-btn {
-    padding: 7px 8px;
+  .completeTask-btn {
+    height: 32px;
+    padding: 0 8px;
     font-size: 10px;
+  }
+
+  .editTask-btn,
+  .removeTask-btn {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
   }
 
   .footer {
@@ -687,6 +729,8 @@ a:focus-visible {
     margin-top: 55px;
   }
 }
+
+/* Small Mobile */
 
 @media (max-width: 390px) {
   body {
@@ -732,6 +776,21 @@ a:focus-visible {
     min-width: 17px;
     height: 17px;
     font-size: 9px;
+  }
+
+  .task-actions {
+    gap: 4px;
+  }
+
+  .completeTask-btn {
+    padding: 0 6px;
+    font-size: 9px;
+  }
+
+  .editTask-btn,
+  .removeTask-btn {
+    width: 30px;
+    height: 30px;
   }
 
   .notification {

@@ -85,7 +85,12 @@ function displayTasks(taskList = tasks) {
       (taskList[i].completed ? "style='display:none;' disabled" : "") +
       " onclick='editTask(" +
       i +
-      ")'>Edit</button>" +
+      ")' aria-label='Edit task' title='Edit task'>" +
+      "<svg viewBox='0 0 24 24' aria-hidden='true'>" +
+      "<path d='M12 20h9' />" +
+      "<path d='M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z' />" +
+      "</svg>" +
+      "</button>" +
       "<button class='completeTask-btn' onclick='completeTask(" +
       i +
       ")'>" +
@@ -185,7 +190,7 @@ function addTask() {
     editingIndex = null;
 
     // back to default button state
-    mainBtn.innerHTML = " Magdagdag ng Gawain + ";
+    mainBtn.innerHTML = " Magdagdag + ";
     taskInput.value = "";
 
     saveTasks();
@@ -290,7 +295,7 @@ function editTask(i) {
   currentMainBtnState = "edit";
   editingIndex = i;
 
-  mainBtn.innerHTML = "Save Changes";
+  mainBtn.innerHTML = "Baguhin";
 
   // remove the function of the action button of the editing task
   const taskItem = document.querySelectorAll(".task-item")[i];
