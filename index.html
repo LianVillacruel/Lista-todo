@@ -3,23 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Talaan - Todo app</title>
-
+    <title>Talaan — Personal Task Dashboard</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
     <main class="app">
-      <header class="header">
-        <div>
-          <h1>Talaan<span>.</span></h1>
-          <p class="subtitle">Simple, madaling tandaan, at madaling gamitin.</p>
-        </div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Talaan home"
+          >talaan<span>.</span></a
+        >
       </header>
+
+      <section class="welcome-card">
+        <div class="welcome-content">
+          <p class="welcome-date" id="currentDate"></p>
+          <h1 id="welcomeMessage"></h1>
+          <p class="welcome-subtitle">
+            Ano ang nais mong matapos ngayong araw?
+          </p>
+        </div>
+
+        <div class="clock">
+          <span class="clock-time" id="currentTime">00:00:00 AM</span>
+          <span class="clock-label">PHILIPPINE TIME</span>
+        </div>
+      </section>
 
       <section class="task-section">
         <div class="section-heading">
-          <h2>Mga Gawain</h2>
-          <span id="task-count">IYONG TALAAN</span>
+          <div>
+            <h2>Mga Gawain</h2>
+          </div>
         </div>
 
         <div class="task-input">
@@ -27,42 +42,44 @@
             type="text"
             id="task"
             placeholder="Anong gawain ang itatala?"
+            autocomplete="off"
           />
-          <button id="main_btn">Magdagdag ng Gawain <span>+</span></button>
+          <button id="main_btn" type="button">Magdagdag <span>+</span></button>
         </div>
 
         <div class="task-filters">
-          <button class="filter-btn active" data-filter="all">
+          <button class="filter-btn active" data-filter="all" type="button">
             Lahat <span class="filter-count" id="allCount">0</span>
           </button>
 
-          <button class="filter-btn" data-filter="working">
-            Hindi tapos <span class="filter-count" id="workingCount">0</span>
+          <button class="filter-btn" data-filter="working" type="button">
+            Hindi pa tapos
+            <span class="filter-count" id="workingCount">0</span>
           </button>
 
-          <button class="filter-btn" data-filter="done">
+          <button class="filter-btn" data-filter="done" type="button">
             Tapos na <span class="filter-count" id="doneCount">0</span>
           </button>
         </div>
 
         <h3 id="list_count"></h3>
-
         <ul id="list"></ul>
 
         <div class="list-footer">
-          <button class="clear-btn" id="clearAll_btn">Burahin ang Lahat</button>
+          <button class="clear-btn" id="clearAll_btn" type="button">
+            Burahin ang Lahat
+          </button>
         </div>
       </section>
 
-      <footer>
-        <span>TAGAPANGASIWA NG MGA PERSONAL NA GAWAIN</span>
-        <span>Ginawa ni Lian Villacruel - ICT Student.</span>
+      <footer class="footer">
+        <span>TALAAN · PERSONAL TASK MANAGER</span>
+        <span>Ginawa ni Lian Villacruel · ICT Student</span>
       </footer>
     </main>
 
     <div class="notification" id="notification">
       <div class="notification-indicator" id="notificationIndicator">✓</div>
-
       <div class="notification-content">
         <h3 id="notificationTitle">Success</h3>
         <p id="notificationMessage">Naitala na ang iyong gawain!</p>
@@ -71,15 +88,15 @@
 
     <div class="modal-overlay" id="deleteModal">
       <div class="modal">
-        <h3>Clear all tasks?</h3>
+        <h3>Burahin ang lahat?</h3>
         <p>
-          Are you sure you want to delete all your tasks? This action cannot be
-          undone.
+          Sigurado ka bang nais mong burahin ang lahat ng iyong gawain? Hindi na
+          ito maibabalik.
         </p>
 
         <div class="modal-actions">
-          <button id="cancelDelete">Cancel</button>
-          <button id="confirmDelete">Delete all</button>
+          <button id="cancelDelete" type="button">Kanselahin</button>
+          <button id="confirmDelete" type="button">Burahin lahat</button>
         </div>
       </div>
     </div>

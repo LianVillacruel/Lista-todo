@@ -7,6 +7,62 @@ let currentFilter = "all";
 
 const mainBtn = document.getElementById("main_btn");
 
+// Dashboard greeting and Philippine clock
+function updateDashboardClock() {
+  const now = new Date();
+
+  const welcomeMessage = document.getElementById("welcomeMessage");
+  const currentTime = document.getElementById("currentTime");
+  const currentDate = document.getElementById("currentDate");
+
+  // Get the current hour in Philippine time
+  const hour = Number(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Manila",
+      hour: "numeric",
+      hourCycle: "h23",
+    }).format(now),
+  );
+
+  // Determine the greeting
+  let greeting;
+
+  if (hour >= 5 && hour < 12) {
+    greeting = "Magandang umaga!";
+  } else if (hour >= 12 && hour < 18) {
+    greeting = "Magandang hapon!";
+  } else {
+    greeting = "Magandang gabi!";
+  }
+
+  // Format the time
+  const time = new Intl.DateTimeFormat("en-PH", {
+    timeZone: "Asia/Manila",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  }).format(now);
+
+  // Format the date
+  const date = new Intl.DateTimeFormat("fil-PH", {
+    timeZone: "Asia/Manila",
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }).format(now);
+
+  welcomeMessage.textContent = greeting;
+  currentTime.textContent = time;
+  currentDate.textContent = date.toUpperCase();
+}
+
+// Update immediately when the page loads
+updateDashboardClock();
+
+// Keep the clock updated every second
+setInterval(updateDashboardClock, 1000);
+
 // Function to Display tasks
 function displayTasks(taskList = tasks) {
   let htmlList = "";
