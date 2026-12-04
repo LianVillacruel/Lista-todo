@@ -42,7 +42,7 @@ function displayTasks(taskList = tasks) {
       "</li>";
   }
 
-  displayCountMessage(taskList);
+  displayCountMessage();
 
   document.getElementById("list").innerHTML = htmlList;
 }
@@ -223,7 +223,6 @@ function completeTask(i) {
     showNotification("success", "Mahusay! Natapos mo na ang gawain!");
   }
 
-  refreshTasks();
   displayTasks();
 }
 
@@ -285,20 +284,25 @@ function showNotification(status, message) {
 
 // Display total count of list
 
-function displayCountMessage(tasks) {
+function displayCountMessage() {
   const countOutput = document.getElementById("list_count");
 
   const totalTasks = tasks.length;
-  const completedTasks = tasks.filter((task) => task.completed).length;
-  const pendingTasks = totalTasks - completedTasks;
 
-  const message = `Kabuuang gawain: ${totalTasks}  <br><br>  Hindi pa tapos: ${pendingTasks} <br> Natapos na: ${completedTasks}`;
+  const workingTasks = tasks.filter((task) => !task.completed).length;
 
-  if (tasks.length == 0) {
-    countOutput.innerHTML = "Walang nakatalang gawain.";
-  } else {
-    countOutput.innerHTML = message;
-  }
+  const doneTasks = tasks.filter((task) => task.completed).length;
+
+  document.getElementById("allCount").textContent = totalTasks;
+  document.getElementById("workingCount").textContent = workingTasks;
+  document.getElementById("doneCount").textContent = doneTasks;
+
+  const message = `Kabuuang gawain: ${totalTasks} <br><br>
+    Hindi pa tapos: ${workingTasks} <br>
+    Natapos na: ${doneTasks}`;
+
+  countOutput.innerHTML =
+    totalTasks === 0 ? "Walang nakatalang gawain." : message;
 }
 
 // Hide Clear all button when no task on the list
