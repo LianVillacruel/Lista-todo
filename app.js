@@ -3,34 +3,37 @@ let tasks = []; // all tasks list
 let currentMainBtnState = "add";
 let editingIndex = null;
 
+let currentFilter = "all";
+
 const mainBtn = document.getElementById("main_btn");
 
 // Function to Display tasks
-function displayTasks() {
+function displayTasks(taskList = tasks) {
   let htmlList = "";
-  for (let i = 0; i < tasks.length; i++) {
+
+  for (let i = 0; i < taskList.length; i++) {
     htmlList +=
       "<li class='task-item " +
-      (tasks[i].completed ? "completed" : "") +
+      (taskList[i].completed ? "completed" : "") +
       "'>" +
       "<div class='task-content'>" +
       "<span class='task-name'>" +
-      tasks[i].name +
+      taskList[i].name +
       "</span>" +
       "<span class='task-date'>" +
-      tasks[i].createdAt.toLocaleString() +
+      taskList[i].createdAt.toLocaleString() +
       "</span>" +
       "</div>" +
       "<div class='task-actions'>" +
       "<button class='editTask-btn' " +
-      (tasks[i].completed ? "style='display:none;' disabled" : "") +
+      (taskList[i].completed ? "style='display:none;' disabled" : "") +
       " onclick='editTask(" +
       i +
       ")'>Edit</button>" +
       "<button class='completeTask-btn' onclick='completeTask(" +
       i +
       ")'>" +
-      (tasks[i].completed ? "Undo" : "Mark as Done") +
+      (taskList[i].completed ? "Undo" : "Mark as Done") +
       "</button>" +
       "<button class='removeTask-btn' onclick='removeTask(" +
       i +
@@ -39,9 +42,45 @@ function displayTasks() {
       "</li>";
   }
 
-  displayCountMessage(tasks);
+  displayCountMessage(taskList);
 
   document.getElementById("list").innerHTML = htmlList;
+}
+
+// Filter tasks
+const filterBtns = document.querySelectorAll(".filter-btn");
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+
+    filterTasks(filter);
+
+    // Update active filter button
+    filterBtns.forEach((button) => {
+      button.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+  });
+});
+
+function filterTasks(filter) {
+  currentFilter = filter;
+
+  let filteredTasks = tasks;
+
+  if (filter === "working") {
+    filteredTasks = tasks.filter((task) => !task.completed);
+  } else if (filter === "done") {
+    filteredTasks = tasks.filter((task) => task.completed);
+  }
+
+  displayTasks(filteredTasks);
+}
+
+function refreshTasks() {
+  filterTasks(currentFilter);
 }
 
 // Add tasks
@@ -99,6 +138,8 @@ function addTask() {
     showNotification("success", "Matagumpay na na-update ang gawain.");
     updateClearButton();
   }
+
+  refreshTasks();
 }
 
 taskInput.addEventListener("keydown", function (event) {
@@ -132,6 +173,7 @@ function clearAll() {
   }
 
   updateClearButton();
+  refreshTasks();
 }
 
 // Function to Remove a task
@@ -145,6 +187,8 @@ function removeTask(i) {
     "success",
     "Matagumpay na naalis ang gawain sa iyong listahan.",
   );
+
+  refreshTasks();
 }
 // Deleting all tasks using modal for confirmation
 const deleteModal = document.getElementById("deleteModal");
@@ -179,6 +223,7 @@ function completeTask(i) {
     showNotification("success", "Mahusay! Natapos mo na ang gawain!");
   }
 
+  refreshTasks();
   displayTasks();
 }
 
@@ -200,6 +245,8 @@ function editTask(i) {
   });
 
   taskItem.querySelector(".task-actions").style.display = "none";
+
+  refreshTasks();
 }
 
 // Modal notification

@@ -31,6 +31,20 @@
           <button id="main_btn">Magdagdag ng Gawain <span>+</span></button>
         </div>
 
+        <div class="task-filters">
+          <button class="filter-btn active" data-filter="all">
+            Lahat <span class="filter-count" id="allCount">0</span>
+          </button>
+
+          <button class="filter-btn" data-filter="working">
+            Hindi tapos <span class="filter-count" id="workingCount">0</span>
+          </button>
+
+          <button class="filter-btn" data-filter="done">
+            Tapos na <span class="filter-count" id="doneCount">0</span>
+          </button>
+        </div>
+
         <h3 id="list_count"></h3>
 
         <ul id="list"></ul>

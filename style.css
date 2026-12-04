@@ -524,6 +524,60 @@ h1 span {
   color: white;
 }
 
+/* Task Filters */
+
+.task-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  width: fit-content;
+  background: #f1f1f1;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  border: none;
+  outline: none;
+  padding: 9px 18px;
+  border-radius: 7px;
+  background: transparent;
+  color: #777;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+.filter-btn:hover {
+  color: #222;
+  background: #e7e7e7;
+}
+
+/* Active Filter */
+.filter-btn.active {
+  background: #ffffff;
+  color: #222;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .task-filters {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .filter-btn {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}
+
 /* Tablet */
 @media (max-width: 768px) {
   .notification {
