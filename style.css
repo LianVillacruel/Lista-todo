@@ -544,8 +544,8 @@ h1 span {
   border-radius: 7px;
   background: transparent;
   color: #777;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 300;
   cursor: pointer;
   transition: all 0.2s ease;
 }

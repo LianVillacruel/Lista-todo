@@ -297,12 +297,7 @@ function displayCountMessage() {
   document.getElementById("workingCount").textContent = workingTasks;
   document.getElementById("doneCount").textContent = doneTasks;
 
-  const message = `Kabuuang gawain: ${totalTasks} <br><br>
-    Hindi pa tapos: ${workingTasks} <br>
-    Natapos na: ${doneTasks}`;
-
-  countOutput.innerHTML =
-    totalTasks === 0 ? "Walang nakatalang gawain." : message;
+  countOutput.innerHTML = totalTasks === 0 ? "Walang nakatalang gawain." : "";
 }
 
 // Hide Clear all button when no task on the list
